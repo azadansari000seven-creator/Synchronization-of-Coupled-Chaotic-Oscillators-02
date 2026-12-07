@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Virtual Labs — Synchronization of Coupled Chaotic Oscillators</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="simulation-container">
+    <!-- =========================================================
+         OUTER VIRTUAL LABS HEADER (White bar + 8px #ff6600 border)
+         ========================================================= -->
+    <header class="vlabs-header">
+      <div class="vlabs-header-left">
+        <button id="menuToggleBtn" class="navbar-toggler" aria-label="Toggle Navigation Menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <a href="#simulation" class="vlabs-logo" id="logoHomeLink" title="Virtual Lab — Nonlinear Dynamics">
+          <svg viewBox="0 0 46 38" width="42" height="34" aria-hidden="true">
+            <circle cx="19" cy="19" r="15" fill="none" stroke="#2c99ce" stroke-width="2.5"/>
+            <path d="M9 19c3-8 7-8 10 0s7 8 10 0" fill="none" stroke="#ff6600" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="34" cy="11" r="4" fill="#65a30d"/>
+          </svg>
+          <div class="vlabs-logo-text">
+            <span class="vlabs-brand">Virtual<br/>Labs</span>
+            <span class="vlabs-sub">Nonlinear Dynamics Lab</span>
+          </div>
+        </a>
+      </div>
+
+      <h2 class="vlabs-center-title">Synchronization of Coupled Chaotic Oscillators</h2>
+
+      <div class="vlabs-header-right">
+        <div class="star-rating" title="Experiment Rating" aria-label="4.5 out of 5 stars">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="#f59e0b"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="#f59e0b"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="#f59e0b"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="#f59e0b"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="#cbd5e1"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <button id="rateBtn" class="vlabs-pill-btn">Rate Me</button>
+        <button id="bugBtn" class="vlabs-pill-btn">About Lab</button>
+      </div>
+    </header>
+
+    <!-- Hamburger Dropdown Navigation Drawer -->
+    <nav id="navMenu" class="nav-menu hidden" aria-label="Experiment Sections">
+      <ul>
+        <li><button class="nav-item-btn" data-section="aim">Aim</button></li>
+        <li><button class="nav-item-btn" data-section="theory">Theory</button></li>
+        <li><button class="nav-item-btn" data-section="pretest">Pretest</button></li>
+        <li><button class="nav-item-btn" data-section="procedure">Procedure</button></li>
+        <li><button class="nav-item-btn active" data-section="simulation">Simulation</button></li>
+        <li><button class="nav-item-btn" data-section="posttest">Posttest</button></li>
+        <li><button class="nav-item-btn" data-section="references">References</button></li>
+      </ul>
+    </nav>
+
+    <!-- =========================================================
+         CRIMSON EXPERIMENT BANNER + OPEN PROCEDURE BUTTON
+         ========================================================= -->
+    <div class="heading">
+      <button id="openProcedureBtn" class="procedure-button">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#111" stroke-width="2.6" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+        <span>Open Procedure</span>
+      </button>
+      <h1 id="bannerTitle">To study and observe synchronization of coupled chaotic oscillators.</h1>
+    </div>
+
+    <!-- =========================================================
+         PINK SLIDE-OUT PROCEDURE PANEL (#side-panel)
+         ========================================================= -->
+    <aside id="sidePanel" class="side-panel" aria-label="Experimental Procedure">
+      <div class="side-panel-header">
+        <h2>Experimental Procedure</h2>
+        <button id="closeProcedureBtn" class="close-panel-btn" aria-label="Close procedure panel">&times;</button>
+      </div>
+      <div class="side-panel-body">
+        <h3>A. Bidirectional &amp; Unidirectional Synchronization (Lorenz / Rössler / Chua)</h3>
+        <ul>
+          <li>Select the desired oscillator &amp; coupling procedure from the pink <strong>Select Procedure</strong> dropdown inside the main simulation frame.</li>
+          <li>Start with Coupling Strength <strong>k = 0</strong> (or click the red <strong>Coupling Switch</strong> on the schematic to set it <strong>OFF</strong>) and observe how tiny initial separation (<strong>δ₀</strong>) grows chaotically.</li>
+          <li>Turn the Coupling Switch <strong>ON</strong> and gradually raise <strong>Coupling Strength (k)</strong> above the critical threshold <strong>k<sub>c</sub></strong>.</li>
+          <li>Observe the <strong>Synchronization Error Meter</strong> needle drop to <strong>0</strong>, the <strong>x₁ vs x₂</strong> manifold collapse onto the diagonal line, and the overlaid waveforms lock together.</li>
+          <li>Click <strong>⚡ Perturb Osc 2</strong> to inject a disturbance and verify Lyapunov stability (recovery when <strong>k &gt; k<sub>c</sub></strong>).</li>
+        </ul>
+
+        <h3>B. Pecora–Carroll Drive–Response &amp; Parameter Mismatch</h3>
+        <ul>
+          <li>Choose <strong>Lorenz Pecora–Carroll Drive–Response</strong> from the dropdown. Only the scalar signal <strong>x₁(t)</strong> drives the receiver subsystem <strong>(y₂, z₂)</strong>.</li>
+          <li>Increase <strong>Parameter Mismatch (Δ%)</strong> to simulate non-identical real-world oscillators and record bounded quasi-synchronization error.</li>
+          <li>Click <strong>+ Record Reading</strong> to log observations in the data table, and click <strong>Plot k-Sweep Curve</strong> to trace the phase transition across <strong>k</strong>.</li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- =========================================================
+         MAIN CONTENT AREA (Switches via Hamburger Menu; defaults to Simulation)
+         ========================================================= -->
+    <div class="page-body">
+
+      <!-- SECTION: SIMULATION (IITK White Card Format) -->
+      <section id="sec-simulation" class="vlabs-section active">
+        <div class="simulation-card">
+
+          <!-- Procedure Dropdown Row -->
+          <div class="procedure-select-row">
+            <label for="procedureSelect" class="select-label">Select Procedure:</label>
+            <select id="procedureSelect" class="pink-select">
+              <option value="lorenz_bi">Coupled Lorenz Oscillators (Bidirectional)</option>
+              <option value="lorenz_uni">Coupled Lorenz Oscillators (Unidirectional Master→Slave)</option>
+              <option value="lorenz_pecora">Lorenz Pecora–Carroll Drive–Response (x₁ Drive)</option>
+              <option value="rossler_bi">Coupled Rössler Oscillators (Spiral Chaos)</option>
+              <option value="chua_bi">Coupled Chua's Circuits (Electronic Double-Scroll)</option>
+            </select>
+            <span id="statusBadge" class="status-badge" data-state="desync">DESYNCHRONIZED</span>
+          </div>
+
+          <!-- Interactive Coupled-Circuit Schematic (IITK SVG Apparatus Style) -->
+          <div class="schematic-wrap">
+            <svg id="apparatusSvg" viewBox="0 0 960 225" class="apparatus-svg" aria-label="Interactive Coupled Chaotic Oscillators Schematic">
+              <!-- Connecting wires -->
+              <line x1="255" y1="88" x2="352" y2="88" stroke="#111" stroke-width="3"/>
+              <line x1="418" y1="88" x2="462" y2="88" stroke="#111" stroke-width="3"/>
+              <line x1="560" y1="88" x2="645" y2="88" stroke="#111" stroke-width="3"/>
+
+              <!-- Feedback / Sense Wires to Error Meter -->
+              <path d="M 155 155 L 155 194 L 385 194" fill="none" stroke="#0284c7" stroke-width="2.2" stroke-dasharray="5 3"/>
+              <path d="M 745 155 L 745 194 L 580 194" fill="none" stroke="#dc143c" stroke-width="2.2" stroke-dasharray="5 3"/>
+
+              <!-- Oscillator 1 Module (Black Box Unit like 24V cell) -->
+              <g>
+                <rect x="45" y="34" width="210" height="120" rx="10" fill="#18181b" stroke="#111" stroke-width="2.5"/>
+                <text x="150" y="57" text-anchor="middle" fill="#38bdf8" font-size="14" font-weight="bold" font-family="Georgia, serif">OSCILLATOR 1 (Master)</text>
+                <text id="svgModel1Label" x="150" y="76" text-anchor="middle" fill="#cbd5e1" font-size="11.5" font-family="sans-serif">Lorenz System (σ=10, ρ=28)</text>
+                <rect x="62" y="88" width="176" height="52" rx="5" fill="#090d16" stroke="#334155" stroke-width="1.2"/>
+                <text id="svgState1" x="150" y="109" text-anchor="middle" fill="#22d3ee" font-size="12" font-family="Consolas, monospace">x₁= 0.00  y₁= 0.00</text>
+                <text id="svgState1z" x="150" y="128" text-anchor="middle" fill="#94a3b8" font-size="11.5" font-family="Consolas, monospace">z₁= 0.00  (t = 0.00)</text>
+              </g>
+
+              <!-- Coupling Direction Arrow Badge -->
+              <text id="svgDirText" x="480" y="25" text-anchor="middle" fill="#111" font-size="13" font-weight="bold" font-family="Georgia, serif">
+                Bidirectional Coupling: 1 ⇄ 2
+              </text>
+
+              <!-- Clickable Coupling ON/OFF Switch (IITK Red Switch Style) -->
+              <g id="svgCouplingSwitch" class="svg-clickable" role="button" tabindex="0" aria-label="Toggle Coupling Switch">
+                <rect x="342" y="34" width="76" height="28" rx="3" fill="#dc143c" stroke="#111" stroke-width="1.8"/>
+                <text id="svgSwitchText" x="380" y="53" text-anchor="middle" fill="#fff" font-size="13" font-weight="bold" font-family="sans-serif">OFF</text>
+                <!-- Switch blade & contacts -->
+                <circle cx="352" cy="88" r="5" fill="#111"/>
+                <circle cx="418" cy="88" r="5" fill="#111"/>
+                <line id="svgSwitchBlade" x1="352" y1="88" x2="412" y2="66" stroke="#111" stroke-width="4" stroke-linecap="round"/>
+                <text x="385" y="112" text-anchor="middle" fill="#333" font-size="11" font-family="sans-serif">(Click Switch)</text>
+              </g>
+
+              <!-- Variable Coupling Element (Resistor/Coupler Symbol + Readout Box) -->
+              <g>
+                <polyline points="462,88 472,74 486,102 500,74 514,102 528,74 542,102 552,88" fill="none" stroke="#111" stroke-width="3" stroke-linejoin="round"/>
+                <line x1="478" y1="106" x2="540" y2="68" stroke="#111" stroke-width="2.5"/>
+                <polygon points="540,68 530,69 536,78" fill="#111"/>
+                <rect x="466" y="113" width="88" height="26" fill="#fff" stroke="#111" stroke-width="1.5"/>
+                <text id="svgKReadout" x="510" y="130" text-anchor="middle" fill="#111" font-size="13" font-weight="bold" font-family="Consolas, monospace">k = 0.00</text>
+              </g>
+
+              <!-- Analog Sync Error Meter (IITK Galvanometer Style) -->
+              <g>
+                <rect x="385" y="146" width="195" height="72" rx="4" fill="#c0bdbd" stroke="#111" stroke-width="1.8"/>
+                <path d="M 405 186 Q 482 152 560 186 L 548 198 Q 482 170 417 198 Z" fill="#f7f052" stroke="#111" stroke-width="1.3"/>
+                <text x="418" y="183" font-size="8.5" fill="#111" font-family="sans-serif">0</text>
+                <text x="482" y="167" text-anchor="middle" font-size="8.5" fill="#111" font-family="sans-serif">15</text>
+                <text x="546" y="183" text-anchor="end" font-size="8.5" fill="#111" font-family="sans-serif">30</text>
+                <!-- Needle pivoting from (482, 206) -->
+                <line id="svgMeterNeedle" x1="482" y1="206" x2="424" y2="174" stroke="#111" stroke-width="2.6" stroke-linecap="round"/>
+                <circle cx="482" cy="206" r="4" fill="#111"/>
+                <text id="svgMeterLabel" x="482" y="214" text-anchor="middle" font-size="10" font-weight="bold" fill="#111" font-family="Georgia, serif">Sync Error e(t) = 0.00</text>
+              </g>
+
+              <!-- Oscillator 2 Module (Slave / Response) -->
+              <g>
+                <rect x="645" y="34" width="270" height="120" rx="10" fill="#18181b" stroke="#111" stroke-width="2.5"/>
+                <text x="780" y="57" text-anchor="middle" fill="#fb7185" font-size="14" font-weight="bold" font-family="Georgia, serif">OSCILLATOR 2 (Slave)</text>
+                <text id="svgModel2Label" x="780" y="76" text-anchor="middle" fill="#cbd5e1" font-size="11.5" font-family="sans-serif">Mismatch Δ = 0.0% | R = 0.000</text>
+                <rect x="662" y="88" width="236" height="52" rx="5" fill="#090d16" stroke="#334155" stroke-width="1.2"/>
+                <text id="svgState2" x="780" y="109" text-anchor="middle" fill="#fb7185" font-size="12" font-family="Consolas, monospace">x₂= 0.00  y₂= 0.00</text>
+                <text id="svgState2z" x="780" y="128" text-anchor="middle" fill="#94a3b8" font-size="11.5" font-family="Consolas, monospace">z₂= 0.00  | Corr R = 0.0000</text>
+              </g>
+            </svg>
+          </div>
+
+          <!-- 2x2 Real-Time Scientific Plots Grid -->
+          <div class="plots-grid">
+            <div class="plot-box">
+              <div class="plot-box-header">
+                <span><strong>Phase-Space Attractor</strong> <small id="phaseSub">(Drag to rotate 3D)</small></span>
+                <select id="projSelect" class="mini-select" aria-label="Projection plane">
+                  <option value="3d">3D View</option>
+                  <option value="xz">X–Z Plane</option>
+                  <option value="xy">X–Y Plane</option>
+                  <option value="yz">Y–Z Plane</option>
+                </select>
+              </div>
+              <div class="canvas-holder"><canvas id="phaseCanvas"></canvas></div>
+            </div>
+
+            <div class="plot-box">
+              <div class="plot-box-header">
+                <span><strong>Synchronization Manifold</strong> <small id="manifoldSub">(x₁ vs x₂ → y = x)</small></span>
+                <button id="clearManifoldBtn" class="mini-btn">Clear</button>
+              </div>
+              <div class="canvas-holder"><canvas id="manifoldCanvas"></canvas></div>
+            </div>
+
+            <div class="plot-box">
+              <div class="plot-box-header">
+                <span><strong>Time-Series Waveforms</strong> <small>(Osc 1 Blue, Osc 2 Crimson)</small></span>
+              </div>
+              <div class="canvas-holder"><canvas id="timeCanvas"></canvas></div>
+            </div>
+
+            <div class="plot-box">
+              <div class="plot-box-header">
+                <span><strong>Synchronization Error e(t)</strong> <small>‖r₁ − r₂‖</small></span>
+                <button id="logToggleBtn" class="mini-btn" aria-pressed="false">Log₁₀ Scale</button>
+              </div>
+              <div class="canvas-holder"><canvas id="errorCanvas"></canvas></div>
+            </div>
+          </div>
+
+          <!-- IITK Bottom Yellow Buttons & Sliders Bar (.bottom) -->
+          <div class="bottom-controls">
+            <div class="yellow-btn-group">
+              <button id="playPauseBtn" class="yellow-btn">❚❚ Pause</button>
+              <button id="resetBtn" class="yellow-btn">↺ Reset</button>
+              <button id="perturbBtn" class="yellow-btn">⚡ Perturb Osc 2</button>
+              <button id="recordBtn" class="yellow-btn">+ Record Reading</button>
+              <button id="toggleSweepBtn" class="yellow-btn">📈 Plot k-Sweep Curve</button>
+            </div>
+
+            <div class="sliders-grid">
+              <div class="slider-item" id="couplingControlWrap">
+                <label for="couplingSlider">Coupling Strength (k):</label>
+                <input type="range" id="couplingSlider" min="0" max="20" step="0.1" value="0" />
+                <span class="slider-readout" id="couplingValue">0.00</span>
+                <small id="kcHint" class="kc-hint">(k<sub>c</sub> ≈ 4.3)</small>
+              </div>
+
+              <div class="slider-item">
+                <label for="mismatchSlider">Parameter Mismatch (Δ):</label>
+                <input type="range" id="mismatchSlider" min="0" max="10" step="0.2" value="0" />
+                <span class="slider-readout" id="mismatchValue">0.0%</span>
+              </div>
+
+              <div class="slider-item">
+                <label for="delta0Slider">Initial Offset (δ₀):</label>
+                <input type="range" id="delta0Slider" min="0.05" max="5" step="0.05" value="0.5" />
+                <span class="slider-readout" id="delta0Value">0.50</span>
+              </div>
+
+              <div class="slider-item">
+                <label for="speedSlider">Speed:</label>
+                <input type="range" id="speedSlider" min="0.25" max="3" step="0.25" value="1" />
+                <span class="slider-readout" id="speedValue">1.0×</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Optional Collapsible k-Sweep Panel (triggered by Plot k-Sweep Curve button) -->
+          <div id="sweepPanel" class="sub-box hidden">
+            <div class="sub-box-header">
+              <div>
+                <strong>Coupling Sweep Analysis: Mean Sync Error ⟨e⟩ vs Coupling Strength k</strong>
+                <span id="sweepMeta" class="sweep-meta">Click any point on the curve to apply that k value.</span>
+              </div>
+              <button id="closeSweepBtn" class="mini-btn">Hide Sweep</button>
+            </div>
+            <div class="sweep-canvas-holder">
+              <canvas id="sweepCanvas"></canvas>
+            </div>
+          </div>
+
+          <!-- Observation Table (populates when presenter clicks + Record Reading) -->
+          <div class="sub-box">
+            <div class="sub-box-header">
+              <strong>Observation Table (Recorded Readings)</strong>
+              <button id="clearTableBtn" class="mini-btn">Clear Table</button>
+            </div>
+            <div class="table-scroll">
+              <table class="obs-table">
+                <thead>
+                  <tr>
+                    <th>Sr. No.</th>
+                    <th>Oscillator &amp; Coupling Mode</th>
+                    <th>Coupling (k)</th>
+                    <th>Mismatch (Δ%)</th>
+                    <th>Error e(t)</th>
+                    <th>Correlation R</th>
+                    <th>Synchronization State</th>
+                  </tr>
+                </thead>
+                <tbody id="obsTableBody">
+                  <tr class="empty-row">
+                    <td colspan="7">No readings recorded yet. Adjust parameters and click <strong>+ Record Reading</strong> to log observations.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- SECTION: AIM -->
+      <section id="sec-aim" class="vlabs-section hidden">
+        <div class="content-card">
+          <h2>Aim</h2>
+          <p class="lead-text">
+            To study and verify the phenomenon of <strong>synchronization of coupled chaotic oscillators</strong> (Lorenz, Rössler, and Chua's circuit) under bidirectional, unidirectional (master–slave), and Pecora–Carroll drive–response coupling, and to analyze the critical coupling threshold <em>k<sub>c</sub></em> and the effect of parameter mismatch.
+          </p>
+          <h3>Objectives</h3>
+          <ul class="vlabs-list">
+            <li>Observe sensitive dependence on initial conditions (chaotic divergence) when coupling strength <em>k = 0</em>.</li>
+            <li>Determine the critical coupling strength <em>k<sub>c</sub></em> beyond which complete synchronization (‖<strong>r</strong>₁ − <strong>r</strong>₂‖ → 0) is achieved.</li>
+            <li>Verify Pecora–Carroll drive–response synchronization using a single transmitted scalar variable.</li>
+            <li>Investigate bounded / quasi-synchronization when a small parameter mismatch Δ exists between the oscillators.</li>
+          </ul>
+          <button class="yellow-btn goto-sim-btn">Go to Simulation →</button>
+        </div>
+      </section>
+
+      <!-- SECTION: THEORY -->
+      <section id="sec-theory" class="vlabs-section hidden">
+        <div class="content-card">
+          <h2>Theory</h2>
+          <p>
+            Chaotic oscillators are deterministic nonlinear dynamical systems with at least one positive Lyapunov exponent (λ₁ &gt; 0), causing arbitrarily close initial states to diverge exponentially. In 1990, <strong>Pecora and Carroll</strong> demonstrated that coupling two chaotic oscillators can render the <em>transverse (conditional) Lyapunov exponents</em> of their difference system negative, forcing their trajectories to lock onto a common <strong>synchronization manifold</strong> <strong>r</strong>₁(t) = <strong>r</strong>₂(t) while still remaining chaotic.
+          </p>
+
+          <div class="theory-eq-grid">
+            <div class="eq-card">
+              <h4>1. Coupled Lorenz System</h4>
+              <pre>dx₁/dt = σ(y₁ − x₁) + k·C₁(x₂ − x₁)
+dy₁/dt = x₁(ρ − z₁) − y₁
+dz₁/dt = x₁y₁ − βz₁
+
+dx₂/dt = σ(y₂ − x₂) + k(x₁ − x₂)
+dy₂/dt = x₂(ρ(1+Δ) − z₂) − y₂
+dz₂/dt = x₂y₂ − βz₂</pre>
+              <p>Defaults: σ = 10, ρ = 28, β = 8/3. Critical coupling: k<sub>c</sub> ≈ 4.3 (bidirectional, C₁=1) or k<sub>c</sub> ≈ 8.5 (unidirectional, C₁=0).</p>
+            </div>
+
+            <div class="eq-card">
+              <h4>2. Coupled Rössler System</h4>
+              <pre>dx₁/dt = −y₁ − z₁ + k·C₁(x₂ − x₁)
+dy₁/dt = x₁ + ay₁
+dz₁/dt = b + z₁(x₁ − c)
+
+dx₂/dt = −(1+Δ)y₂ − z₂ + k(x₁ − x₂)
+dy₂/dt = (1+Δ)x₂ + ay₂
+dz₂/dt = b + z₂(x₂ − c)</pre>
+              <p>Defaults: a = 0.2, b = 0.2, c = 5.7. Very low critical coupling (k<sub>c</sub> ≈ 0.12 bidirectional).</p>
+            </div>
+
+            <div class="eq-card">
+              <h4>3. Coupled Chua's Circuit</h4>
+              <pre>f(x) = m₁x + 0.5(m₀ − m₁)(|x+1| − |x−1|)
+dx₁/dt = α(y₁ − x₁ − f(x₁)) + k·C₁(x₂ − x₁)
+dy₁/dt = x₁ − y₁ + z₁
+dz₁/dt = −βy₁</pre>
+              <p>Defaults: α = 15.6, β = 28, m₀ = −1.143, m₁ = −0.714. Physically represents two electronic double-scroll circuits linked by a resistor R<sub>c</sub> ∝ 1/k.</p>
+            </div>
+
+            <div class="eq-card">
+              <h4>4. Types of Synchronization</h4>
+              <ul class="vlabs-list">
+                <li><strong>Complete Synchronization:</strong> Δ = 0 and k &gt; k<sub>c</sub> gives e(t) → 0 exponentially.</li>
+                <li><strong>On–Off Intermittency:</strong> Near k ≈ k<sub>c</sub>, bursts interrupt near-sync intervals.</li>
+                <li><strong>Practical / Quasi-Sync:</strong> With mismatch Δ &gt; 0, correlation R remains high while e(t) fluctuates near a small nonzero floor.</li>
+              </ul>
+            </div>
+          </div>
+          <button class="yellow-btn goto-sim-btn">Launch Interactive Simulation →</button>
+        </div>
+      </section>
+
+      <!-- SECTION: PRETEST -->
+      <section id="sec-pretest" class="vlabs-section hidden">
+        <div class="content-card">
+          <h2>Pretest</h2>
+          <p>Check your foundational understanding before running the simulation.</p>
+          <div id="pretestContainer" class="quiz-list"></div>
+          <button id="submitPretestBtn" class="yellow-btn">Check Pretest Answers</button>
+          <p id="pretestScore" class="quiz-score"></p>
+        </div>
+      </section>
+
+      <!-- SECTION: PROCEDURE (Full Page View) -->
+      <section id="sec-procedure" class="vlabs-section hidden">
+        <div class="content-card">
+          <h2>Procedure</h2>
+          <ol class="vlabs-list ordered">
+            <li>Open the <strong>Simulation</strong> tab and pick a chaotic model &amp; coupling topology from the pink <strong>Select Procedure</strong> dropdown.</li>
+            <li>Keep the red <strong>Coupling Switch</strong> set to <strong>OFF</strong> (k = 0) and observe the divergence of the two trajectories in Phase Space and the Synchronization Error Meter.</li>
+            <li>Click the red Coupling Switch to turn it <strong>ON</strong>, then sweep <strong>Coupling Strength (k)</strong> upward until the error meter needle drops to zero and the <strong>x₁ vs x₂</strong> plot collapses onto the diagonal line.</li>
+            <li>Toggle the Error plot to <strong>Log₁₀ Scale</strong> to observe linear exponential decay (negative transverse Lyapunov exponent).</li>
+            <li>Click <strong>⚡ Perturb Osc 2</strong> to confirm that trajectories re-synchronize when <em>k &gt; k<sub>c</sub></em>, and fail to re-sync when <em>k &lt; k<sub>c</sub></em>.</li>
+            <li>Introduce a non-zero <strong>Parameter Mismatch (Δ%)</strong> and click <strong>+ Record Reading</strong> to build an observation table comparing identical vs mismatched synchronization.</li>
+          </ol>
+          <button class="yellow-btn goto-sim-btn">Open Simulation Workspace →</button>
+        </div>
+      </section>
+
+      <!-- SECTION: POSTTEST -->
+      <section id="sec-posttest" class="vlabs-section hidden">
+        <div class="content-card">
+          <h2>Posttest</h2>
+          <p>Verify what you observed in the Virtual Lab simulation.</p>
+          <div id="posttestContainer" class="quiz-list"></div>
+          <button id="submitPosttestBtn" class="yellow-btn">Check Posttest Answers</button>
+          <p id="posttestScore" class="quiz-score"></p>
+        </div>
+      </section>
+
+      <!-- SECTION: REFERENCES -->
+      <section id="sec-references" class="vlabs-section hidden">
+        <div class="content-card">
+          <h2>References</h2>
+          <ul class="vlabs-list">
+            <li>L. M. Pecora and T. L. Carroll, <em>"Synchronization in chaotic systems,"</em> Physical Review Letters, vol. 64, no. 8, pp. 821–824, 1990.</li>
+            <li>E. N. Lorenz, <em>"Deterministic nonperiodic flow,"</em> Journal of the Atmospheric Sciences, vol. 20, pp. 130–141, 1963.</li>
+            <li>O. E. Rössler, <em>"An equation for continuous chaos,"</em> Physics Letters A, vol. 57, no. 5, pp. 397–398, 1976.</li>
+            <li>T. Matsumoto, L. O. Chua, and M. Komuro, <em>"The double scroll,"</em> IEEE Transactions on Circuits and Systems, vol. 32, pp. 797–818, 1985.</li>
+            <li>S. H. Strogatz, <em>Nonlinear Dynamics and Chaos</em>, Westview Press, 2nd Edition.</li>
+          </ul>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- Simple Modal for Rate Me / About Lab -->
+  <div id="infoModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modalTitle">Virtual Lab Info</h3>
+        <button id="closeModalBtn" class="close-panel-btn">&times;</button>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
