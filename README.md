@@ -1,43 +1,47 @@
 # Synchronization of Coupled Chaotic Oscillators
 
-## Introduction
+An interactive virtual laboratory experiment on how coupling affects two chaotic systems. The simulation uses a pair of identical Rössler oscillators and lets learners compare their signals, phase portraits, and synchronization error as the coupling strength changes.
 
-| Field | Details |
+## Experiment at a glance
+
+- **Topic:** Nonlinear dynamics and chaos
+- **Model:** Two symmetrically coupled Rössler oscillators
+- **Coupled variable:** *x*
+- **Main parameter:** Coupling strength, κ
+- **Numerical method:** Fourth-order Runge–Kutta (RK4)
+
+## Learning goals
+
+After completing the experiment, learners should be able to:
+
+- Describe deterministic chaos and sensitivity to initial conditions.
+- Explain how symmetric coupling affects the evolution of two oscillators.
+- Compare oscillator time traces and phase portraits.
+- Use the absolute signal difference and its recent RMS value as evidence when assessing synchronization.
+- Explain why a brief low-error interval alone does not establish sustained synchronization.
+
+## Project contents
+
+| File or directory | Purpose |
 |---|---|
-| Discipline | Physical Sciences |
-| Lab | Nonlinear Dynamics and Chaos Lab |
-| Experiment | Synchronization of Coupled Chaotic Oscillators |
+| [`experiment/aim.md`](experiment/aim.md) | Aim and learning objectives |
+| [`experiment/theory.md`](experiment/theory.md) | Model equations, coupling, and synchronization measures |
+| [`experiment/procedure.md`](experiment/procedure.md) | Simulation steps and observation table |
+| [`experiment/simulation/`](experiment/simulation/) | Interactive browser simulation |
+| [`experiment/references.md`](experiment/references.md) | Background references |
+| [`pedagogy/`](pedagogy/) | Pedagogical material |
+| [`storyboard/`](storyboard/) | Experiment storyboard |
 
-### About the experiment
+## Run the simulation
 
-This experiment uses a pair of identical Rössler systems to explore how interaction changes chaotic motion. Students vary the symmetric coupling strength, compare the oscillator signals, inspect the phase portraits, and use a rolling RMS error to judge when the x signals become close.
+Open [`experiment/simulation/index.html`](experiment/simulation/index.html) in a modern web browser. The model runs locally in the page; no build step is needed for this standalone preview.
 
-### Developer and institute details
+The controls adjust the coupling strength κ (0 to 1.2) and the initial difference in the oscillators’ *x* values (0.02 to 1.00). Compare the plots and recent RMS error after each change. The numerical parameters, equations, and interpretation are explained in the theory page.
 
-Complete the developer, institute, department, and contact details here with the information approved by the course instructor.
+## Model parameters
 
-### Contributors
+The Rössler parameters are *a* = 0.2, *b* = 0.2, and *c* = 5.7. The simulation uses a fixed time step of 0.025 model time units. These values are dimensionless model settings, not physical measurements.
 
-| No. | Name | Role | Department | Institute |
-|---:|---|---|---|---|
-| 1 | Student developer | Student | To be completed | To be completed |
+## Repository context
 
-## Experiment pages
-
-The Virtual Labs framework builds the experiment pages from the material in `experiment/`. The interactive simulation entry point is `experiment/simulation/index.html`.
-
-- Aim: `experiment/aim.md`
-- Theory: `experiment/theory.md`
-- Procedure: `experiment/procedure.md`
-- Simulation: `experiment/simulation/`
-- Pre-test and post-test: `experiment/pretest.json` and `experiment/posttest.json`
-- Pedagogy: `pedagogy/README.md`
-- Storyboard: `storyboard/README.md`
-
-## Development workflow
-
-Follow the repository's Virtual Labs development process. Work on the `dev` branch. After instructor review and validation, changes can be moved to the testing workflow by the repository maintainer. Do not publish directly from `main`.
-
-## Local preview
-
-For a quick standalone preview, open `experiment/simulation/index.html` in a modern browser. The framework's complete Virtual Labs navigation and content pages appear when the experiment is built and deployed through the repository workflow.
+This project follows the Virtual Labs experiment structure. The `experiment/` directory contains the learner-facing material and simulator. See [`experiment/README.md`](experiment/README.md) for the repository development workflow.

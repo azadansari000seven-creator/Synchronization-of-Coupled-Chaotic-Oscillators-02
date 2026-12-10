@@ -20,6 +20,7 @@
   let frame = 0;
   let previousFrameTime = 0;
   let timeAccumulator = 0;
+  const observations = [];
 
   function derivative(values, k) {
     const [x1, y1, z1, x2, y2, z2] = values;
@@ -62,6 +63,8 @@
     elapsed = 0;
     timeAccumulator = 0;
     for (let i = 0; i < WARMUP_STEPS; i += 1) advance(false);
+    // Hide the initial transient from the learner-facing elapsed-time reading.
+    elapsed = 0;
     for (let i = 0; i < WINDOW; i += 1) advance(true);
     render();
   }
@@ -161,12 +164,85 @@
     byId('rmsValue').textContent = rms.toFixed(3);
     byId('elapsedValue').textContent = elapsed.toFixed(1);
 
-    const lowError = Number(controls.coupling.value) > 0 && rms < 0.15;
-    byId('syncStatus').textContent = lowError ? 'Low synchronization error' : 'Signals remain different';
+    const lowError = rms < 0.15;
+    byId('syncStatus').textContent = Number(controls.coupling.value) === 0
+      ? 'Oscillators are uncoupled'
+      : lowError ? 'Recent x-error is low' : 'Recent x-error remains measurable';
     byId('syncDetail').textContent = lowError
-      ? 'The recent x-signal difference is small; check that it remains low.'
-      : 'Increase κ and compare the recent error with the signal plot.';
-    byId('statusLight').classList.toggle('synced', lowError);
+      ? 'This is a short-window cue; confirm that the traces and error stay close over time.'
+      : 'Compare the traces and error after changing κ. A single reading is not a conclusion.';
+    byId('statusLight').classList.toggle('synced', lowError && Number(controls.coupling.value) > 0);
+  }
+
+  function addCell(row, value) {
+    const cell = document.createElement('td');
+    cell.textContent = value;
+    row.appendChild(cell);
+    return cell;
+  }
+
+  function renderObservations() {
+    const body = byId('observationRows');
+    body.replaceChildren();
+    if (observations.length === 0) {
+      const row = document.createElement('tr');
+      row.className = 'empty-row';
+      const cell = document.createElement('td');
+      cell.colSpan = 6;
+      cell.textContent = 'No readings yet. Run the experiment and record a result.';
+      row.appendChild(cell);
+      body.appendChild(row);
+    } else {
+      observations.forEach((item, index) => {
+        const row = document.createElement('tr');
+        addCell(row, String(index + 1));
+        addCell(row, item.kappa.toFixed(2));
+        addCell(row, item.difference.toFixed(2));
+        addCell(row, item.elapsed.toFixed(1));
+        addCell(row, item.rms.toFixed(3));
+        const noteCell = document.createElement('td');
+        const note = document.createElement('input');
+        note.type = 'text';
+        note.maxLength = 180;
+        note.placeholder = 'Describe the traces…';
+        note.setAttribute('aria-label', `Student observation for reading ${index + 1}`);
+        note.value = item.note;
+        note.addEventListener('input', () => { item.note = note.value; });
+        noteCell.appendChild(note);
+        row.appendChild(noteCell);
+        body.appendChild(row);
+      });
+    }
+    byId('exportBtn').disabled = observations.length === 0;
+    byId('clearBtn').disabled = observations.length === 0;
+  }
+
+  function recordObservation() {
+    observations.push({
+      kappa: Number(controls.coupling.value),
+      difference: Number(controls.difference.value),
+      elapsed,
+      rms: Number(byId('rmsValue').textContent),
+      note: ''
+    });
+    renderObservations();
+    byId('notebookStatus').textContent = `Reading ${observations.length} recorded. Add a note describing what you observed.`;
+  }
+
+  function exportObservations() {
+    const quote = value => `"${String(value).replaceAll('"', '""')}"`;
+    const rows = [
+      ['Run', 'Coupling strength kappa', 'Initial difference', 'Elapsed model time', 'Recent RMS error', 'Student observation'],
+      ...observations.map((item, index) => [index + 1, item.kappa.toFixed(2), item.difference.toFixed(2), item.elapsed.toFixed(1), item.rms.toFixed(3), item.note])
+    ];
+    const csv = rows.map(row => row.map(quote).join(',')).join('\r\n');
+    const url = URL.createObjectURL(new Blob([`\uFEFF${csv}`], { type: 'text/csv;charset=utf-8' }));
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'rossler-oscillator-observations.csv';
+    link.click();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+    byId('notebookStatus').textContent = 'Observation table exported as CSV.';
   }
 
   function render() {
@@ -214,10 +290,18 @@
     restartModel();
     setRunning(true);
   });
+  byId('recordBtn').addEventListener('click', recordObservation);
+  byId('exportBtn').addEventListener('click', exportObservations);
+  byId('clearBtn').addEventListener('click', () => {
+    observations.length = 0;
+    renderObservations();
+    byId('notebookStatus').textContent = 'Recorded readings cleared.';
+  });
   window.addEventListener('resize', render);
 
   byId('kValue').value = Number(controls.coupling.value).toFixed(2);
   byId('dValue').value = Number(controls.difference.value).toFixed(2);
   restartModel();
+  renderObservations();
   frame = window.requestAnimationFrame(animate);
 })();

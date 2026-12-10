@@ -30,7 +30,7 @@
         </div>
 
         <div class="control-block">
-          <label class="control-label" for="difference"><span>Initial difference</span><output id="dValue" for="difference">0.20</output></label>
+          <label class="control-label" for="difference"><span>Initial difference <i>Δ</i></span><output id="dValue" for="difference">0.20</output></label>
           <input id="difference" type="range" min="0.02" max="1.00" step="0.01" value="0.20">
           <div class="range-labels"><span>nearly alike</span><span>more different</span></div>
         </div>
@@ -76,6 +76,25 @@
           <div><span>ELAPSED SIMULATION TIME</span><strong><span id="elapsedValue">0.0</span> <small>units</small></strong></div>
           <span class="measurement-help">A smaller error means the x signals are closer.</span>
         </div>
+
+        <section class="notebook" aria-labelledby="notebookTitle">
+          <div class="notebook-heading">
+            <div><span class="note-label">STUDENT LAB NOTEBOOK</span><h2 id="notebookTitle">Recorded observations</h2></div>
+            <div class="notebook-actions">
+              <button id="recordBtn" class="button button-primary" type="button">＋ Record reading</button>
+              <button id="exportBtn" class="button button-secondary" type="button" disabled>↓ Export CSV</button>
+              <button id="clearBtn" class="button button-secondary" type="button" disabled>Clear</button>
+            </div>
+          </div>
+          <p class="notebook-help">Let the plots settle, then record the current κ, initial difference, and recent RMS error. Resetting the model keeps recorded readings.</p>
+          <div class="table-wrap">
+            <table class="observation-table">
+              <thead><tr><th scope="col">Run</th><th scope="col">κ</th><th scope="col">Δ</th><th scope="col">Elapsed time</th><th scope="col">Recent RMS error</th><th scope="col">Student observation</th></tr></thead>
+              <tbody id="observationRows"><tr class="empty-row"><td colspan="6">No readings yet. Run the experiment and record a result.</td></tr></tbody>
+            </table>
+          </div>
+          <p class="notebook-status" id="notebookStatus" aria-live="polite"></p>
+        </section>
       </div>
     </section>
 
